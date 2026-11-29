@@ -1,6 +1,6 @@
 # Dokumentacja projektu: Uczelniana Wypożyczalnia Sprzętu (UWS)
 
-**Zespół:** *(uzupełnijcie imiona i nazwiska członków zespołu)*  
+**Zespół:** Patryk Wysocki 170567  
 **Temat projektu:** Uczelniana Wypożyczalnia Sprzętu (kody QR, płatności online, kary za zwłokę)
 
 ---
