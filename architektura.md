@@ -507,7 +507,7 @@ sequenceDiagram
         API-->>W: 422 Unprocessable Entity (szczegóły powodu)
         W-->>S: Alert: „Nie możesz wypożyczyć – [opłać karę / osiągnięto limit 3 szt.]”
     else Reguły spełnione – próba zapisu w transakcji ACID
-        L->>DB: BEGIN; INSERT wypozyczenie (OCZEKUJE_NA_ODBIOR) + UPDATE egzemplarz
+        L->>DB: Transakcja ACID: INSERT wypozyczenie (OCZEKUJE_NA_ODBIOR) + UPDATE egzemplarz
         alt Konflikt równoczesnego wypożyczenia (QS-1 / indeks unikalny)
             DB-->>L: Błąd 23505 (naruszenie uq_aktywne_wypozyczenie_egzemplarza)
             L->>K: znajdzWolneEgzemplarzeModelu(sprzetId)
