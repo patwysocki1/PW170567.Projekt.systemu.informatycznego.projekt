@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="720" viewBox="0 0 375 720" role="img" aria-label="Makieta lo-fi Ekran 3: Moje wypożyczenia, kara za zwłokę i płatność w statusie OCZEKUJE">
+  <defs>
+    <style>
+      .frame { fill: #FFFFFF; stroke: #111111; stroke-width: 2; }
+      .topbar { fill: #F5F5F5; stroke: #767676; stroke-width: 1; }
+      .card { fill: #FAFAFA; stroke: #767676; stroke-width: 1.5; rx: 6; }
+      .warn-box { fill: #FFF8E1; stroke: #8A5300; stroke-width: 1.5; rx: 6; }
+      .err-badge { fill: #FDECEA; stroke: #C62828; stroke-width: 1; rx: 4; }
+      .ok-badge { fill: #E8F5E9; stroke: #1B5E20; stroke-width: 1; rx: 4; }
+      .wait-badge { fill: #FFF8E1; stroke: #8A5300; stroke-width: 1; rx: 4; }
+      .btn-primary { fill: #1A365D; rx: 6; }
+      .btn-secondary { fill: #FFFFFF; stroke: #1A365D; stroke-width: 1.5; rx: 6; }
+      .btn-disabled { fill: #EFEFEF; stroke: #767676; stroke-width: 1; rx: 6; }
+      .t-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #111111; }
+      .t-h2 { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #111111; }
+      .t-body { font-family: Arial, sans-serif; font-size: 13px; fill: #111111; }
+      .t-muted { font-family: Arial, sans-serif; font-size: 12px; fill: #595959; }
+      .t-err { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #C62828; }
+      .t-warn { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #8A5300; }
+      .t-ok { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #1B5E20; }
+      .t-btn-w { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #FFFFFF; text-anchor: middle; }
+      .t-btn-b { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1A365D; text-anchor: middle; }
+      .t-btn-d { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #595959; text-anchor: middle; }
+      .t-nav { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .t-nav-muted { font-family: Arial, sans-serif; font-size: 11px; fill: #595959; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="373" height="718" rx="16" class="frame"/>
+
+  <!-- Pasek gorny -->
+  <rect x="2" y="2" width="371" height="54" rx="14" class="topbar"/>
+  <text x="16" y="34" class="t-title">Moje wypożyczenia i kary</text>
+
+  <!-- Baner statusu platnosci OCZEKUJE (wymagany przez ADR-0002!) -->
+  <rect x="16" y="68" width="343" height="106" class="warn-box"/>
+  <text x="28" y="90" class="t-warn">⏳ Płatność kary w trakcie weryfikacji (OCZEKUJE)</text>
+  <text x="28" y="110" class="t-body">Kwota: 20,00 zł · Bramka odpowiada wolniej.</text>
+  <text x="28" y="128" class="t-muted">Nie opłacaj ponownie – system sprawdzi status do 15 min.</text>
+  <rect x="28" y="136" width="160" height="30" class="btn-secondary"/>
+  <text x="108" y="156" class="t-btn-b">Odśwież status</text>
+
+  <!-- Karta 1: PRZETERMINOWANE -->
+  <rect x="16" y="188" width="343" height="154" class="card"/>
+  <text x="28" y="210" class="t-h2">Projektor Epson EB-FH06</text>
+  <text x="28" y="228" class="t-muted">Kod: UWS-PRJ-003 · Termin: 2026-12-10</text>
+  <rect x="28" y="238" width="174" height="24" class="err-badge"/>
+  <text x="36" y="254" class="t-err">⚠ PRZETERMINOWANE (2 dni)</text>
+  <text x="28" y="280" class="t-body">Naliczona kara: 20,00 zł (płatność OCZEKUJE)</text>
+  <rect x="28" y="290" width="319" height="40" class="btn-disabled"/>
+  <text x="187" y="315" class="t-btn-d">Opłać karę online (zablokowane – płatność w toku)</text>
+
+  <!-- Karta 2: OCZEKUJE_NA_ODBIOR -->
+  <rect x="16" y="356" width="343" height="136" class="card"/>
+  <text x="28" y="378" class="t-h2">Aparat Sony A6400 + obiektyw</text>
+  <text x="28" y="396" class="t-muted">Kod: UWS-CAM-007 · Odbiór do: jutro 14:20</text>
+  <rect x="28" y="406" width="180" height="24" class="wait-badge"/>
+  <text x="36" y="422" class="t-warn">● OCZEKUJE NA ODBIÓR</text>
+  <rect x="28" y="440" width="154" height="42" class="btn-primary"/>
+  <text x="105" y="465" class="t-btn-w">Pokaż kod odbioru</text>
+  <rect x="193" y="440" width="154" height="42" class="btn-secondary"/>
+  <text x="270" y="465" class="t-btn-b">Anuluj rezerwację</text>
+
+  <!-- Karta 3: AKTYWNE -->
+  <rect x="16" y="506" width="343" height="128" class="card"/>
+  <text x="28" y="528" class="t-h2">Zestaw mikrofonowy Rode</text>
+  <text x="28" y="546" class="t-muted">Kod: UWS-AUD-011 · Zwrot do: 2026-12-17</text>
+  <rect x="28" y="556" width="106" height="24" class="ok-badge"/>
+  <text x="36" y="572" class="t-ok">● AKTYWNE</text>
+  <text x="28" y="600" class="t-muted">Zwrot potwierdza pracownik skanem QR w punkcie B-104.</text>
+  <text x="28" y="618" class="t-muted">Anulowanie niedostępne (sprzęt wydany fizycznie).</text>
+
+  <!-- Dolna nawigacja -->
+  <rect x="2" y="660" width="371" height="58" rx="14" class="topbar"/>
+  <line x1="125" y1="660" x2="125" y2="718" stroke="#767676" stroke-width="1"/>
+  <line x1="250" y1="660" x2="250" y2="718" stroke="#767676" stroke-width="1"/>
+  <text x="63" y="694" class="t-nav-muted">Katalog</text>
+  <text x="187" y="694" class="t-nav-muted">Skaner QR</text>
+  <text x="312" y="694" class="t-nav">[ Moje (3) ]</text>
+</svg>

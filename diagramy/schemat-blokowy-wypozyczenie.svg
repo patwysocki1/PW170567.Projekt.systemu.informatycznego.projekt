@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1060" viewBox="0 0 900 1060" role="img" aria-label="Schemat blokowy ISO 5807: Wypożyczenie egzemplarza sprzętu po skanie QR">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <style>
+      .term { fill: #E8F5E9; stroke: #1B5E20; stroke-width: 2; }
+      .term-end { fill: #F5F5F5; stroke: #111111; stroke-width: 2; }
+      .io { fill: #E3F2FD; stroke: #1A365D; stroke-width: 2; }
+      .io-err { fill: #FDECEA; stroke: #C62828; stroke-width: 2; }
+      .proc { fill: #FFFFFF; stroke: #111111; stroke-width: 2; }
+      .dec { fill: #FFF8E1; stroke: #8A5300; stroke-width: 2; }
+      .line { fill: none; stroke: #111111; stroke-width: 1.8; marker-end: url(#arrow); }
+      .t { font-family: Arial, sans-serif; font-size: 13px; fill: #111111; text-anchor: middle; }
+      .t-bold { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .t-err { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #C62828; text-anchor: middle; }
+      .t-lbl { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #1A365D; }
+      .t-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #111111; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="1060" fill="#FFFFFF"/>
+  <text x="450" y="30" class="t-title">Schemat blokowy (ISO 5807): Operacja „Zarezerwuj / wypożycz egzemplarz (QR)”</text>
+
+  <!-- 1. Poczatek (Owal) -->
+  <rect x="190" y="50" width="180" height="44" rx="22" ry="22" class="term"/>
+  <text x="280" y="77" class="t-bold">Początek</text>
+  <line x1="280" y1="94" x2="280" y2="122" class="line"/>
+
+  <!-- 2. Wejscie danych (Rownoleglobok) -->
+  <polygon points="150,124 430,124 410,174 130,174" class="io"/>
+  <text x="280" y="146" class="t">Wczytaj: kodQr, terminZwrotu,</text>
+  <text x="280" y="164" class="t">uzytkownikId, rola (z tokena OIDC)</text>
+  <line x1="280" y1="174" x2="280" y2="204" class="line"/>
+
+  <!-- 3. D1: Egzemplarz istnieje i nie w serwisie? -->
+  <polygon points="280,206 420,256 280,306 140,256" class="dec"/>
+  <text x="280" y="252" class="t-bold">D1: Egzemplarz istnieje</text>
+  <text x="280" y="269" class="t-bold">i status ≠ SERWIS?</text>
+
+  <!-- D1 -> Nie -->
+  <line x1="420" y1="256" x2="520" y2="256" class="line"/>
+  <text x="458" y="248" class="t-lbl">Nie</text>
+  <polygon points="535,232 745,232 730,280 520,280" class="io-err"/>
+  <text x="632" y="252" class="t-err">Odpowiedź 404 / 422:</text>
+  <text x="632" y="269" class="t">Nieznany kod QR lub w serwisie</text>
+  <line x1="738" y1="256" x2="782" y2="256" class="line"/>
+  <rect x="784" y="236" width="90" height="40" rx="20" ry="20" class="term-end"/>
+  <text x="829" y="261" class="t-bold">Koniec</text>
+
+  <!-- D1 -> Tak -->
+  <line x1="280" y1="306" x2="280" y2="338" class="line"/>
+  <text x="292" y="326" class="t-lbl">Tak</text>
+
+  <!-- 4. D2: Poprawny termin zwrotu? -->
+  <polygon points="280,340 420,390 280,440 140,390" class="dec"/>
+  <text x="280" y="384" class="t-bold">D2: Termin w przyszłości</text>
+  <text x="280" y="401" class="t-bold">i ≤ 7 dni (14 prac.)?</text>
+
+  <!-- D2 -> Nie -->
+  <line x1="420" y1="390" x2="520" y2="390" class="line"/>
+  <text x="458" y="382" class="t-lbl">Nie</text>
+  <polygon points="535,366 745,366 730,414 520,414" class="io-err"/>
+  <text x="632" y="386" class="t-err">Odpowiedź 400:</text>
+  <text x="632" y="403" class="t">Niepoprawny termin zwrotu</text>
+  <line x1="738" y1="390" x2="782" y2="390" class="line"/>
+  <rect x="784" y="370" width="90" height="40" rx="20" ry="20" class="term-end"/>
+  <text x="829" y="395" class="t-bold">Koniec</text>
+
+  <!-- D2 -> Tak -->
+  <line x1="280" y1="440" x2="280" y2="472" class="line"/>
+  <text x="292" y="460" class="t-lbl">Tak</text>
+
+  <!-- 5. D3: Brak nieoplaconych kar? -->
+  <polygon points="280,474 420,524 280,574 140,524" class="dec"/>
+  <text x="280" y="518" class="t-bold">D3: Użytkownik nie ma</text>
+  <text x="280" y="535" class="t-bold">nieopłaconych kar?</text>
+
+  <!-- D3 -> Nie -->
+  <line x1="420" y1="524" x2="520" y2="524" class="line"/>
+  <text x="458" y="516" class="t-lbl">Nie</text>
+  <polygon points="535,500 745,500 730,548 520,548" class="io-err"/>
+  <text x="632" y="520" class="t-err">Odpowiedź 422:</text>
+  <text x="632" y="537" class="t">Konto zablokowane – opłać karę</text>
+  <line x1="738" y1="524" x2="782" y2="524" class="line"/>
+  <rect x="784" y="504" width="90" height="40" rx="20" ry="20" class="term-end"/>
+  <text x="829" y="529" class="t-bold">Koniec</text>
+
+  <!-- D3 -> Tak -->
+  <line x1="280" y1="574" x2="280" y2="606" class="line"/>
+  <text x="292" y="594" class="t-lbl">Tak</text>
+
+  <!-- 6. D4: W limicie 3 wypozyczen (lub Pracownik)? -->
+  <polygon points="280,608 420,658 280,708 140,658" class="dec"/>
+  <text x="280" y="652" class="t-bold">D4: Aktywne &lt; 3</text>
+  <text x="280" y="669" class="t-bold">lub rola Pracownik?</text>
+
+  <!-- D4 -> Nie -->
+  <line x1="420" y1="658" x2="520" y2="658" class="line"/>
+  <text x="458" y="650" class="t-lbl">Nie</text>
+  <polygon points="535,634 745,634 730,682 520,682" class="io-err"/>
+  <text x="632" y="654" class="t-err">Odpowiedź 422:</text>
+  <text x="632" y="671" class="t">Przekroczony limit 3 wypożyczeń</text>
+  <line x1="738" y1="658" x2="782" y2="658" class="line"/>
+  <rect x="784" y="638" width="90" height="40" rx="20" ry="20" class="term-end"/>
+  <text x="829" y="663" class="t-bold">Koniec</text>
+
+  <!-- D4 -> Tak -->
+  <line x1="280" y1="708" x2="280" y2="736" class="line"/>
+  <text x="292" y="726" class="t-lbl">Tak</text>
+
+  <!-- 7. Operacja: Zapis w transakcji ACID -->
+  <rect x="130" y="738" width="300" height="48" class="proc"/>
+  <text x="280" y="758" class="t">Zapisz wypożyczenie (OCZEKUJE_NA_ODBIOR)</text>
+  <text x="280" y="776" class="t">i ustaw egzemplarz = ZAREZERWOWANY (ACID)</text>
+  <line x1="280" y1="786" x2="280" y2="812" class="line"/>
+
+  <!-- 8. D5: Brak konfliktu unikalnosci w bazie? -->
+  <polygon points="280,814 420,864 280,914 140,864" class="dec"/>
+  <text x="280" y="858" class="t-bold">D5: Zapis bez konfliktu</text>
+  <text x="280" y="875" class="t-bold">indeksu (QS-1)?</text>
+
+  <!-- D5 -> Nie -->
+  <line x1="420" y1="864" x2="520" y2="864" class="line"/>
+  <text x="458" y="856" class="t-lbl">Nie</text>
+  <polygon points="535,840 745,840 730,888 520,888" class="io-err"/>
+  <text x="632" y="860" class="t-err">Odpowiedź 409 Conflict:</text>
+  <text x="632" y="877" class="t">Sprzęt zajęty + lista wolnych</text>
+  <line x1="738" y1="864" x2="782" y2="864" class="line"/>
+  <rect x="784" y="844" width="90" height="40" rx="20" ry="20" class="term-end"/>
+  <text x="829" y="869" class="t-bold">Koniec</text>
+
+  <!-- D5 -> Tak -->
+  <line x1="280" y1="914" x2="280" y2="938" class="line"/>
+  <text x="292" y="930" class="t-lbl">Tak</text>
+
+  <!-- 9. Operacja: Wpis do outbox -->
+  <rect x="145" y="940" width="270" height="42" class="proc"/>
+  <text x="280" y="965" class="t">Dodaj potwierdzenie do tabeli outbox</text>
+  <line x1="415" y1="961" x2="518" y2="961" class="line"/>
+
+  <!-- 10. Wyjscie 201 Created -->
+  <polygon points="535,937 745,937 730,985 520,985" class="io"/>
+  <text x="632" y="957" class="t-bold">Odpowiedź 201 Created:</text>
+  <text x="632" y="974" class="t">Zarezerwowano (kod odbioru)</text>
+  <line x1="738" y1="961" x2="782" y2="961" class="line"/>
+
+  <!-- 11. Koniec -->
+  <rect x="784" y="941" width="90" height="40" rx="20" ry="20" class="term-end"/>
+  <text x="829" y="966" class="t-bold">Koniec</text>
+</svg>

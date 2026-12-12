@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="720" viewBox="0 0 375 720" role="img" aria-label="Makieta lo-fi Ekran 1: Skaner QR i formularz wypożyczenia sprzętu">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .frame { fill: #FFFFFF; stroke: #111111; stroke-width: 2; }
+      .topbar { fill: #F5F5F5; stroke: #767676; stroke-width: 1; }
+      .card { fill: #FAFAFA; stroke: #767676; stroke-width: 1.5; rx: 6; }
+      .ok-box { fill: #E8F5E9; stroke: #1B5E20; stroke-width: 1.5; rx: 6; }
+      .input { fill: #FFFFFF; stroke: #767676; stroke-width: 1.5; rx: 4; }
+      .btn-primary { fill: #1A365D; rx: 6; }
+      .btn-secondary { fill: #FFFFFF; stroke: #1A365D; stroke-width: 1.5; rx: 6; }
+      .qr-area { fill: #F0F0F0; stroke: #595959; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 6; }
+      .t-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #111111; }
+      .t-h2 { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #111111; }
+      .t-label { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #111111; }
+      .t-body { font-family: Arial, sans-serif; font-size: 13px; fill: #111111; }
+      .t-muted { font-family: Arial, sans-serif; font-size: 12px; fill: #595959; }
+      .t-ok { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #1B5E20; }
+      .t-btn-w { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #FFFFFF; text-anchor: middle; }
+      .t-btn-b { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1A365D; text-anchor: middle; }
+      .t-nav { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .t-nav-muted { font-family: Arial, sans-serif; font-size: 11px; fill: #595959; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Ramka telefonu 375px (brak przewijania w poziomie - WCAG 1.4.10) -->
+  <rect x="1" y="1" width="373" height="718" rx="16" class="frame"/>
+
+  <!-- Pasek gorny -->
+  <rect x="2" y="2" width="371" height="54" rx="14" class="topbar"/>
+  <text x="16" y="34" class="t-title">UWS · Wypożycz sprzęt</text>
+  <rect x="285" y="12" width="74" height="34" rx="4" class="btn-secondary"/>
+  <text x="322" y="33" class="t-btn-b">Konto</text>
+
+  <!-- Pasek stanu limitow (Zapobieganie bledom - Nielsen) -->
+  <rect x="16" y="68" width="343" height="52" class="ok-box"/>
+  <text x="28" y="88" class="t-ok">✓ Twój limit: 1 / 3 aktywne wypożyczenia</text>
+  <text x="28" y="108" class="t-ok">✓ Brak nieopłaconych kar · możesz wypożyczać</text>
+
+  <!-- Obszar skanera QR -->
+  <text x="16" y="142" class="t-h2">1. Zeskanuj kod QR z naklejki na sprzęcie</text>
+  <rect x="16" y="150" width="343" height="126" class="qr-area"/>
+  <!-- Celownik skanera -->
+  <path d="M142 172 L142 162 L154 162 M233 172 L233 162 L221 162 M142 238 L142 248 L154 248 M233 238 L233 248 L221 248" fill="none" stroke="#111111" stroke-width="2.5"/>
+  <rect x="164" y="182" width="47" height="47" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="170" y="188" width="12" height="12" fill="#111111"/>
+  <rect x="193" y="188" width="12" height="12" fill="#111111"/>
+  <rect x="170" y="211" width="12" height="12" fill="#111111"/>
+  <rect x="193" y="211" width="6" height="6" fill="#111111"/>
+  <text x="187" y="266" class="t-muted" text-anchor="middle">[ Podgląd kamery – skieruj na kod QR ]</text>
+
+  <!-- Pole recznego wpisu (alternatywa dla kamery i klawiatury - WCAG 2.1.1) -->
+  <text x="16" y="298" class="t-label">Lub wpisz kod QR ręcznie *</text>
+  <rect x="16" y="305" width="235" height="44" class="input"/>
+  <text x="28" y="332" class="t-body">UWS-LAP-014</text>
+  <rect x="259" y="305" width="100" height="44" class="btn-secondary"/>
+  <text x="309" y="332" class="t-btn-b">Sprawdź</text>
+
+  <!-- Karta rozpoznanego egzemplarza -->
+  <rect x="16" y="364" width="343" height="102" class="card"/>
+  <text x="28" y="386" class="t-h2">Laptop Dell Latitude 5440</text>
+  <text x="28" y="405" class="t-muted">Kod: UWS-LAP-014 · Kategoria: Laptopy</text>
+  <rect x="28" y="416" width="112" height="24" rx="4" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1"/>
+  <text x="38" y="432" class="t-ok">● DOSTĘPNY</text>
+  <text x="28" y="456" class="t-muted">Punkt odbioru: Pokój B-104 (odbiór w 24 h)</text>
+
+  <!-- Pole daty zwrotu z widoczna etykieta -->
+  <text x="16" y="488" class="t-label">Planowana data zwrotu (maks. 7 dni) *</text>
+  <rect x="16" y="495" width="343" height="44" class="input"/>
+  <text x="28" y="522" class="t-body">2026-12-19</text>
+  <text x="16" y="555" class="t-muted">Stawka kary po terminie: 10,00 zł / dzień zwłoki</text>
+
+  <!-- Glowny przycisk akcji (wysokosc 48px >= 44px - WCAG 2.5.8) -->
+  <rect x="16" y="572" width="343" height="48" class="btn-primary"/>
+  <text x="187" y="601" class="t-btn-w">Zarezerwuj do odbioru (QR)</text>
+
+  <text x="187" y="640" class="t-muted" text-anchor="middle">Po rezerwacji odbierz sprzęt w punkcie B-104 w ciągu 24 h</text>
+
+  <!-- Dolna nawigacja -->
+  <rect x="2" y="660" width="371" height="58" rx="14" class="topbar"/>
+  <line x1="125" y1="660" x2="125" y2="718" stroke="#767676" stroke-width="1"/>
+  <line x1="250" y1="660" x2="250" y2="718" stroke="#767676" stroke-width="1"/>
+  <text x="63" y="694" class="t-nav-muted">Katalog</text>
+  <text x="187" y="694" class="t-nav">[ Skaner QR ]</text>
+  <text x="312" y="694" class="t-nav-muted">Moje (1)</text>
+</svg>

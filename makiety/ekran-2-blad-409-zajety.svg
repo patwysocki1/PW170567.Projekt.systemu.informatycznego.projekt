@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="720" viewBox="0 0 375 720" role="img" aria-label="Makieta lo-fi Ekran 2: Stan błędu 409 - Sprzęt niedostępny">
+  <defs>
+    <style>
+      .frame { fill: #FFFFFF; stroke: #111111; stroke-width: 2; }
+      .topbar { fill: #F5F5F5; stroke: #767676; stroke-width: 1; }
+      .err-box { fill: #FDECEA; stroke: #C62828; stroke-width: 2; rx: 6; }
+      .card { fill: #FAFAFA; stroke: #767676; stroke-width: 1.5; rx: 6; }
+      .btn-primary { fill: #1A365D; rx: 6; }
+      .btn-secondary { fill: #FFFFFF; stroke: #1A365D; stroke-width: 1.5; rx: 6; }
+      .t-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #111111; }
+      .t-h2 { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #111111; }
+      .t-err-title { font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; fill: #C62828; }
+      .t-err-body { font-family: Arial, sans-serif; font-size: 13px; fill: #111111; }
+      .t-body { font-family: Arial, sans-serif; font-size: 13px; fill: #111111; }
+      .t-muted { font-family: Arial, sans-serif; font-size: 12px; fill: #595959; }
+      .t-ok { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #1B5E20; }
+      .t-btn-w { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #FFFFFF; text-anchor: middle; }
+      .t-btn-b { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1A365D; text-anchor: middle; }
+      .t-nav { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #111111; text-anchor: middle; }
+      .t-nav-muted { font-family: Arial, sans-serif; font-size: 11px; fill: #595959; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="373" height="718" rx="16" class="frame"/>
+
+  <!-- Pasek gorny -->
+  <rect x="2" y="2" width="371" height="54" rx="14" class="topbar"/>
+  <text x="16" y="34" class="t-title">← Wróć · Błąd wypożyczenia</text>
+
+  <!-- Alert bledu 409 (ikona + tekst + kontrast #C62828 na #FDECEA = 4.92:1) -->
+  <rect x="16" y="72" width="343" height="128" class="err-box"/>
+  <text x="28" y="98" class="t-err-title">⚠ Sprzęt jest już niedostępny</text>
+  <text x="28" y="122" class="t-err-body">Egzemplarz UWS-LAP-014 (Dell Latitude 5440)</text>
+  <text x="28" y="140" class="t-err-body">został właśnie zarezerwowany przez inną osobę.</text>
+  <text x="28" y="166" class="t-err-body" font-weight="bold">Co możesz zrobić teraz?</text>
+  <text x="28" y="184" class="t-muted">Wybierz inny wolny egzemplarz poniżej lub zeskanuj nowy kod.</text>
+
+  <!-- Propozycje alternatywne (WCAG 3.3.3 Sugestie korekty + Nielsen) -->
+  <text x="16" y="226" class="t-h2">Dostępne inne egzemplarze tego modelu (2)</text>
+
+  <!-- Opcja 1 -->
+  <rect x="16" y="238" width="343" height="114" class="card"/>
+  <text x="28" y="262" class="t-h2">Laptop Dell Latitude 5440</text>
+  <text x="28" y="281" class="t-muted">Kod: UWS-LAP-019 · Punkt odbioru: B-104</text>
+  <text x="28" y="300" class="t-ok">● DOSTĘPNY od zaraz</text>
+  <rect x="28" y="310" width="319" height="34" class="btn-primary"/>
+  <text x="187" y="332" class="t-btn-w">Wybierz UWS-LAP-019</text>
+
+  <!-- Opcja 2 -->
+  <rect x="16" y="366" width="343" height="114" class="card"/>
+  <text x="28" y="390" class="t-h2">Laptop Dell Latitude 5440</text>
+  <text x="28" y="409" class="t-muted">Kod: UWS-LAP-022 · Punkt odbioru: B-104</text>
+  <text x="28" y="428" class="t-ok">● DOSTĘPNY od zaraz</text>
+  <rect x="28" y="438" width="319" height="34" class="btn-primary"/>
+  <text x="187" y="460" class="t-btn-w">Wybierz UWS-LAP-022</text>
+
+  <!-- Przyciski powrotu (44px) -->
+  <rect x="16" y="502" width="343" height="46" class="btn-secondary"/>
+  <text x="187" y="530" class="t-btn-b">Zeskanuj inny kod QR</text>
+
+  <rect x="16" y="560" width="343" height="46" class="btn-secondary"/>
+  <text x="187" y="588" class="t-btn-b">Przejdź do pełnego katalogu</text>
+
+  <text x="187" y="632" class="t-muted" text-anchor="middle">Twoja wybrana data zwrotu (2026-12-19) została zachowana</text>
+
+  <!-- Dolna nawigacja -->
+  <rect x="2" y="660" width="371" height="58" rx="14" class="topbar"/>
+  <line x1="125" y1="660" x2="125" y2="718" stroke="#767676" stroke-width="1"/>
+  <line x1="250" y1="660" x2="250" y2="718" stroke="#767676" stroke-width="1"/>
+  <text x="63" y="694" class="t-nav-muted">Katalog</text>
+  <text x="187" y="694" class="t-nav">[ Skaner QR ]</text>
+  <text x="312" y="694" class="t-nav-muted">Moje (1)</text>
+</svg>
