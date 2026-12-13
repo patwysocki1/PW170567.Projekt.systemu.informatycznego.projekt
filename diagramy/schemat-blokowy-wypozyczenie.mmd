@@ -1,0 +1,28 @@
+flowchart TD
+    start(["Początek"]) --> input[/"Wczytaj: kodQr, terminZwrotu, uzytkownikId, rola"/]
+    input --> d1{"D1: Egzemplarz istnieje i status != SERWIS?"}
+
+    d1 -- "Nie" --> out404[/"Odpowiedź 404 lub 422: Nieznany kod QR lub sprzęt w serwisie"/]
+    out404 --> end1(["Koniec"])
+
+    d1 -- "Tak" --> d2{"D2: Termin w przyszłości i <= 7 dni (14 dla pracownika)?"}
+    d2 -- "Nie" --> out400[/"Odpowiedź 400: Niepoprawny termin zwrotu"/]
+    out400 --> end2(["Koniec"])
+
+    d2 -- "Tak" --> d3{"D3: Użytkownik nie ma nieopłaconych kar?"}
+    d3 -- "Nie" --> out422a[/"Odpowiedź 422: Konto zablokowane – opłać zaległą karę"/]
+    out422a --> end3(["Koniec"])
+
+    d3 -- "Tak" --> d4{"D4: Aktywne/oczekujące < 3 lub rola != STUDENT?"}
+    d4 -- "Nie" --> out422b[/"Odpowiedź 422: Przekroczony limit 3 wypożyczeń"/]
+    out422b --> end4(["Koniec"])
+
+    d4 -- "Tak" --> op1["Zapisz wypożyczenie (OCZEKUJE_NA_ODBIOR), historię zmian i ustaw egzemplarz = ZAREZERWOWANY (ACID)"]
+    op1 --> d5{"D5: Zapis bez konfliktu indeksu unikalności (QS-1)?"}
+
+    d5 -- "Nie" --> out409[/"Odpowiedź 409 Conflict: Sprzęt zajęty + lista wolnych egzemplarzy"/]
+    out409 --> end5(["Koniec"])
+
+    d5 -- "Tak" --> op2["Dodaj powiadomienie potwierdzające do tabeli outbox"]
+    op2 --> out201[/"Odpowiedź 201 Created: Zarezerwowano (kod odbioru)"/]
+    out201 --> end6(["Koniec"])

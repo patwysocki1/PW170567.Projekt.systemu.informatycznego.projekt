@@ -90,10 +90,10 @@
   <line x1="280" y1="574" x2="280" y2="606" class="line"/>
   <text x="292" y="594" class="t-lbl">Tak</text>
 
-  <!-- 6. D4: W limicie 3 wypozyczen (lub Pracownik)? -->
+  <!-- 6. D4: W limicie 3 wypozyczen (lub rola != STUDENT)? -->
   <polygon points="280,608 420,658 280,708 140,658" class="dec"/>
-  <text x="280" y="652" class="t-bold">D4: Aktywne &lt; 3</text>
-  <text x="280" y="669" class="t-bold">lub rola Pracownik?</text>
+  <text x="280" y="652" class="t-bold">D4: Aktywne/oczekujące &lt; 3</text>
+  <text x="280" y="669" class="t-bold">lub rola ≠ STUDENT?</text>
 
   <!-- D4 -> Nie -->
   <line x1="420" y1="658" x2="520" y2="658" class="line"/>
